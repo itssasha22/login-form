@@ -5,34 +5,100 @@
     padding: 0;
 }
 
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 body {
     height: 100vh;
     display: flex;
-    justify-content: center; /* horizontal center */
-    align-items: center;    /* vertical center */
-    background-color: #f0f0f0;
+    justify-content: center;
+    align-items: center;
+    background: #f0f0f0;
 }
 
 .login-form {
-    background: #fff;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f0f0f0, #43cea2);
+    background-size: 300% 300%;
     padding: 2rem;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     width: 300px;
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    margin-top: 40px; /* push the form downward a bit */
+    margin-top: 40px;
+    animation: gradientShift 8s ease infinite, fadeSlideIn 0.6s ease both;
 }
 
-.login-form h2 {
+.logo {
+    font-size: 2.5rem;
     text-align: center;
+    animation: fadeSlideIn 0.4s ease both;
+}
+
+.login-form h2, .login-form p {
+    text-align: center;
+    color: #fff;
+}
+
+.stagger-1 { animation: fadeSlideIn 0.5s ease 0.1s both; }
+.stagger-2 { animation: fadeSlideIn 0.5s ease 0.2s both; }
+.stagger-3 { animation: fadeSlideIn 0.5s ease 0.3s both; }
+.stagger-4 { animation: fadeSlideIn 0.5s ease 0.4s both; }
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 2.5rem;
+}
+
+.password-wrapper #toggle-password {
+    position: absolute;
+    right: 0.4rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    color: inherit;
+    transform: none;
+}
+
+.password-wrapper #toggle-password:hover {
+    background: none;
+    transform: none;
 }
 
 .login-form input {
     padding: 0.5rem;
     border: 1px solid #ccc;
     border-radius: 4px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0,123,255,0.4);
 }
 
 .login-form button {
@@ -42,8 +108,10 @@ body {
     color: white;
     border-radius: 4px;
     cursor: pointer;
+    transition: background-color 0.3s, transform 0.15s;
 }
 
 .login-form button:hover {
     background-color: #0056b3;
+    transform: scale(1.03);
 }
